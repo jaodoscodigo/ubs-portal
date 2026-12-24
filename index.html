@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UBS [Nome da Unidade] — Saúde da Família</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cabeçalho e Navegação -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo">
+        <span class="logo-badge">SUS</span>
+        <div>
+          <h1>UBS [Nome da Unidade]</h1>
+          <p>[Bairro / Município - UF]</p>
+        </div>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+
+      <nav class="nav" id="navMenu">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#horarios">Horários</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#avisos">Avisos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner Principal -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <h2>Atendimento acolhedor perto de você</h2>
+        <p>Informações sobre consultas, vacinas, grupos de saúde, renovação de receitas e horários da nossa Unidade Básica de Saúde.</p>
+        <div class="hero-actions">
+          <a href="#servicos" class="btn btn-primary">Ver Serviços</a>
+          <a href="#horarios" class="btn btn-secondary">Horários de Atendimento</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avisos Rápidos (ex: Campanha de Vacinação, Falta de Energia, etc.) -->
+    <section id="avisos" class="section">
+      <div class="container">
+        <h2 class="section-title">Avisos e Campanhas</h2>
+        <div class="cards-grid" id="avisosContainer">
+          <!-- Preenchido via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços Oferecidos -->
+    <section id="servicos" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Serviços Disponíveis</h2>
+        <div class="cards-grid">
+          <article class="card">
+            <h3>🩺 Consultas Médicas e de Enfermagem</h3>
+            <p>Acompanhamento de rotina, pré-natal, puericultura, hipertensão, diabetes e demanda espontânea.</p>
+          </article>
+          <article class="card">
+            <h3>💉 Sala de Vacina</h3>
+            <p>Vacinação de rotina do calendário nacional, gestantes e campanhas sazonais.</p>
+          </article>
+          <article class="card">
+            <h3>💊 Farmácia / Dispensação</h3>
+            <p>Retirada de medicamentos básicos mediante receita médica válida e Cartão SUS.</p>
+          </article>
+          <article class="card">
+            <h3>🦷 Odontologia</h3>
+            <p>Avaliação bucal, prevenção, restaurações e encaminhamentos especializados.</p>
+          </article>
+          <article class="card">
+            <h3>🩹 Curativos e Procedimentos</h3>
+            <p>Troca de curativos, retirada de pontos, aferição de pressão arterial e glicemia capilar.</p>
+          </article>
+          <article class="card">
+            <h3>📋 Documentos e Receitas</h3>
+            <p>Renovação de receitas de uso contínuo, solicitação de exames e orientações de encaminhamento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horários e Funcionamento -->
+    <section id="horarios" class="section">
+      <div class="container">
+        <h2 class="section-title">Horários de Funcionamento</h2>
+        <div class="table-wrapper">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Setor / Serviço</th>
+                <th>Dias</th>
+                <th>Horário</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Atendimento Geral / Recepção</td>
+                <td>Segunda a Sexta</td>
+                <td>07:00 às 17:00</td>
+              </tr>
+              <tr>
+                <td>Sala de Vacina</td>
+                <td>Segunda a Sexta</td>
+                <td>07:30 às 16:30</td>
+              </tr>
+              <tr>
+                <td>Farmácia</td>
+                <td>Segunda a Sexta</td>
+                <td>07:30 às 16:30</td>
+              </tr>
+              <tr>
+                <td>Odontologia</td>
+                <td>Segunda a Sexta</td>
+                <td>07:30 às 11:30 / 13:00 às 16:30</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><strong>Importante:</strong> Para atendimento, traga sempre documento com foto, CPF ou Cartão Nacional de Saúde (CNS) e caderneta de vacinação.</p>
+      </div>
+    </section>
+
+    <!-- Equipe / Microáreas -->
+    <section id="equipe" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Nossa Equipe</h2>
+        <div class="cards-grid">
+          <article class="card">
+            <h3>Equipe de Saúde da Família</h3>
+            <p><strong>Médico(a):</strong> [Nome]</p>
+            <p><strong>Enfermeiro(a):</strong> [Nome]</p>
+            <p><strong>Dentista:</strong> [Nome]</p>
+            <p><strong>Técnicos de Enfermagem:</strong> [Nomes]</p>
+          </article>
+          <article class="card">
+            <h3>Agentes Comunitários (ACS)</h3>
+            <p><strong>Microárea 01:</strong> [Nome] — [Ruas/Comunidade]</p>
+            <p><strong>Microárea 02:</strong> [Nome] — [Ruas/Comunidade]</p>
+            <p><strong>Microárea 03:</strong> [Nome] — [Ruas/Comunidade]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato e Localização -->
+    <section id="contato" class="section">
+      <div class="container">
+        <h2 class="section-title">Contato e Endereço</h2>
+        <div class="contact-box">
+          <div>
+            <p><strong>Endereço:</strong> Rua [Nome], nº [00] — [Bairro], [Cidade] - [UF]</p>
+            <p><strong>Telefone / WhatsApp:</strong> [Número da unidade]</p>
+            <p><strong>E-mail:</strong> [email@exemplo.gov.br]</p>
+            <p><strong>Emergências:</strong> Em casos graves (dor no peito, falta de ar intensa, desmaio, trauma), procure a UPA/Hospital ou ligue <strong>SAMU 192</strong>.</p>
+          </div>
+          <div class="map-placeholder">
+            <!-- Substitua pelo iframe do Google Maps -->
+            <p>📍 [Cole aqui o iframe do Google Maps da UBS]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>UBS [Nome da Unidade] — Sistema Único de Saúde (SUS)</p>
+      <p class="footer-small">Página informativa. Não realiza agendamentos automáticos nem substitui atendimento presencial.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
