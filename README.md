@@ -1,21 +1,19 @@
-# ubs-portal
+# ubs-portal: protótipo de Prontuário Eletrônico do Cidadão
 
-Página informativa de uma Unidade Básica de Saúde (Saúde da Família, SUS).
+**Somente para demonstração. Não use com dados de pacientes reais.**
 
-## Arquivos
-- `index.html`: estrutura e conteúdo
-- `style.css`: estilos (responsivo)
-- `script.js`: avisos e menu para celular
+## O que faz
+- Busca e cadastro de cidadãos
+- Alergias e condições ativas
+- Atendimento no formato SOAP, com sinais vitais
+- Histórico por cidadão
 
 ## Como usar
-Abra o `index.html` no navegador.
+Abra o `index.html` no navegador. Os dados ficam só naquele navegador.
 
-## Antes de publicar
-1. Substitua todos os campos entre colchetes em `index.html` e `script.js`.
-2. Confira horários e serviços com a coordenação da unidade.
-3. Cole o iframe do Google Maps no lugar indicado.
-4. Publique nomes de profissionais e ACS somente com autorização.
-
-## GitHub Pages
-Em *Settings → Pages*, selecione o branch `main` e a pasta `/ (root)`.
-Repositórios privados exigem um plano pago para usar o Pages.
+## O que falta para uso real
+- Servidor e banco de dados, com backup
+- Login individual e perfis de acesso
+- Criptografia e trilha de auditoria
+- Adequação à LGPD e às normas de prontuário eletrônico (CFM e demais conselhos)
+- Integração com o e-SUS APS / RNDS
