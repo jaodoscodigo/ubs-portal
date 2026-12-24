@@ -7,6 +7,8 @@
 - Alergias e condições ativas
 - Atendimento no formato SOAP, com sinais vitais
 - Histórico por cidadão
+- Registro de CID-10 e de exames
+- Receituário com impressão (sem validade legal)
 
 ## Como usar
 Abra o `index.html` no navegador. Os dados ficam só naquele navegador.

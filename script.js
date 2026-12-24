@@ -45,7 +45,7 @@ function listar() {
 }
 
 function abrir(c) {
-  if (c !== atual) $("formSoap").reset();
+  if (c !== atual) { document.querySelectorAll("#prontuario form").forEach((f) => f.reset()); rascunho = []; }
   atual = c;
   $("vazio").hidden = !!c;
   $("prontuario").hidden = !c;
@@ -56,6 +56,7 @@ function abrir(c) {
   $("alergias").textContent = "Alergias: " + (c.alergias || "não informadas");
   $("condicoes").textContent = "Condições ativas: " + (c.condicoes || "não informadas");
   historico();
+  registros();
 }
 
 function historico() {
@@ -94,3 +95,74 @@ $("limpar").onclick = () => {
 };
 
 listar();
+
+let rascunho = [];
+
+function linha(texto, rotulo, acao) {
+  const li = criar("li", "");
+  const b = criar("button", rotulo);
+  b.type = "button";
+  b.onclick = acao;
+  li.append(criar("span", texto), b);
+  return li;
+}
+
+function preencher(id, itens, vazio) {
+  $(id).replaceChildren(...(itens.length ? itens : [criar("li", vazio)]));
+}
+
+function remover(lista, i) {
+  if (!confirm("Remover este registro?")) return;
+  lista.splice(i, 1);
+  salvar();
+  registros();
+}
+
+function registros() {
+  atual.cids ||= []; atual.exames ||= []; atual.receitas ||= [];
+  preencher("listaCid", atual.cids.map((x, i) => linha(x, "Remover", () => remover(atual.cids, i))), "Nenhum CID registrado.");
+  preencher("listaExames", atual.exames.map((x, i) => linha(
+    `${x.nome} (${x.data.split("-").reverse().join("/")})\n${x.justificativa}\nResultado: ${x.resultado || "pendente"}`,
+    "Remover", () => remover(atual.exames, i))), "Nenhum exame registrado.");
+  preencher("rascunho", rascunho.map((m, i) => linha(`${m.med} — ${m.qtd}\n${m.posologia}`, "Tirar", () => { rascunho.splice(i, 1); registros(); })), "Nenhum medicamento incluído.");
+  preencher("listaReceitas", atual.receitas.map((r) => linha(`${r.data} — ${r.meds.map((m) => m.med).join(", ")}`, "Imprimir", () => imprimir(r))), "Nenhuma receita salva.");
+}
+
+function imprimir(r) {
+  $("impressao").replaceChildren(
+    criar("h2", "Receituário — DEMONSTRAÇÃO, SEM VALIDADE"),
+    criar("p", `Paciente: ${atual.nome} · Nascimento: ${atual.nascimento.split("-").reverse().join("/")}`),
+    criar("p", "Alergias: " + (atual.alergias || "não informadas")),
+    ...r.meds.map((m, i) => criar("p", `${i + 1}. ${m.med} — ${m.qtd}\n${m.posologia}`)),
+    criar("p", `Data: ${r.data}\n\n______________________________\n${r.prescritor} — ${r.registro}`)
+  );
+  window.print();
+}
+
+function enviar(id, acao) {
+  $(id).onsubmit = (e) => {
+    e.preventDefault();
+    if (acao(Object.fromEntries(new FormData(e.target))) === false) return;
+    e.target.reset();
+    registros();
+  };
+}
+
+enviar("formCid", ({ cid }) => { atual.cids.push(cid); salvar(); });
+enviar("formExame", (x) => { atual.exames.push(x); salvar(); });
+enviar("formMed", (m) => { rascunho.push(m); });
+enviar("formReceita", (x) => {
+  if (!rascunho.length) { alert("Inclua ao menos um medicamento."); return false; }
+  const r = { ...x, meds: rascunho, data: new Date().toLocaleDateString("pt-BR") };
+  atual.receitas.push(r);
+  rascunho = [];
+  salvar();
+  imprimir(r);
+});
+
+document.querySelectorAll("[data-aba]").forEach((b) => {
+  b.onclick = () => document.querySelectorAll("[data-aba]").forEach((o) => {
+    o.setAttribute("aria-pressed", o === b);
+    $("aba-" + o.dataset.aba).hidden = o !== b;
+  });
+});

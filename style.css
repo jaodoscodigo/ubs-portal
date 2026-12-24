@@ -37,3 +37,11 @@ article::first-line{font-weight:700;color:var(--azul)}
 #historico p{color:var(--suave)}
 @media(max-width:1100px){.colunas{grid-template-columns:1fr}}
 @media(max-width:760px){main{grid-template-columns:1fr;padding:12px;gap:12px}header{padding:12px}}
+.abas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.abas button{background:#fff;color:var(--noite);border:1px solid var(--linha)}
+.abas button[aria-pressed="true"]{background:var(--azul);color:#fff}
+.registros{margin-top:16px}
+.registros li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--linha);padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.registros li button{width:auto;flex:none;border:1px solid var(--linha);color:var(--azul)}
+#impressao{display:none}
+@media print{body>*{display:none!important}body{background:#fff}#impressao{display:block!important;white-space:pre-wrap;padding:24px}#impressao p{margin-top:16px}}

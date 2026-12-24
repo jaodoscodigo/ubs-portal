@@ -38,7 +38,13 @@
         <p id="alergias" class="destaque"></p>
         <p id="condicoes"></p>
         </div>
-        <div class="colunas">
+        <nav class="abas">
+          <button type="button" data-aba="soap" aria-pressed="true">SOAP</button>
+          <button type="button" data-aba="cid" aria-pressed="false">CID</button>
+          <button type="button" data-aba="exames" aria-pressed="false">Exames</button>
+          <button type="button" data-aba="receita" aria-pressed="false">Receituário</button>
+        </nav>
+        <div class="colunas" id="aba-soap">
         <div class="painel">
 
         <h3>Novo atendimento (SOAP)</h3>
@@ -64,9 +70,54 @@
         <div id="historico"></div>
         </div>
         </div>
+
+        <div class="painel" id="aba-cid" hidden>
+          <h3>Adicionar CID</h3>
+          <form id="formCid">
+            <label>CID-10 (escolha ou digite código e descrição) <input name="cid" list="cids" required></label>
+            <button>Adicionar CID</button>
+          </form>
+          <datalist id="cids">
+            <option value="I10 - Hipertensão essencial"><option value="E11 - Diabetes mellitus não-insulino-dependente">
+            <option value="J06.9 - Infecção aguda das vias aéreas superiores"><option value="J45 - Asma">
+            <option value="N39.0 - Infecção do trato urinário"><option value="M54.5 - Dor lombar baixa">
+            <option value="R51 - Cefaleia"><option value="F41.1 - Ansiedade generalizada">
+            <option value="K02 - Cárie dentária"><option value="Z00.0 - Exame médico geral">
+          </datalist>
+          <ul id="listaCid" class="registros"></ul>
+        </div>
+        <div class="painel" id="aba-exames" hidden>
+          <h3>Adicionar exame</h3>
+          <form id="formExame">
+            <label>Exame <input name="nome" required></label>
+            <label>Data da solicitação <input name="data" type="date" required></label>
+            <label>Justificativa <input name="justificativa"></label>
+            <label>Resultado (se já houver) <textarea name="resultado"></textarea></label>
+            <button>Adicionar exame</button>
+          </form>
+          <ul id="listaExames" class="registros"></ul>
+        </div>
+        <div class="painel" id="aba-receita" hidden>
+          <h3>Criar receituário</h3>
+          <form id="formMed">
+            <label>Medicamento e concentração <input name="med" required></label>
+            <label>Quantidade <input name="qtd" required></label>
+            <label>Posologia <textarea name="posologia" required></textarea></label>
+            <button>Incluir na receita</button>
+          </form>
+          <ul id="rascunho" class="registros"></ul>
+          <form id="formReceita">
+            <label>Prescritor <input name="prescritor" required></label>
+            <label>Registro profissional <input name="registro" required></label>
+            <button>Salvar e imprimir receita</button>
+          </form>
+          <h3>Receitas salvas</h3>
+          <ul id="listaReceitas" class="registros"></ul>
+        </div>
       </div>
     </section>
   </main>
+  <div id="impressao"></div>
   <script src="script.js"></script>
 </body>
 </html>
